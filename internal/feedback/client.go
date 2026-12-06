@@ -23,7 +23,7 @@ type Client struct {
 
 // New builds a client for repo with the auth and host settings of gh.
 func New(repo repository.Repository) (*Client, error) {
-	return NewWithOptions(repo, api.ClientOptions{Host: repo.Host})
+	return NewWithOptions(repo, api.ClientOptions{Host: repo.Host, AuthToken: authToken(repo.Host)})
 }
 
 // NewWithOptions builds a client with explicit options; tests use it to point
